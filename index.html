@@ -101,8 +101,80 @@ grid.addEventListener('click',e=>{const link=e.target.closest('[data-index]');if
 document.getElementById('closeModal').onclick=()=>document.getElementById('articleModal').classList.remove('open');document.getElementById('articleModal').addEventListener('click',e=>{if(e.target.id==='articleModal')e.currentTarget.classList.remove('open')});
 document.getElementById('search').addEventListener('input',render);document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render();});
 document.getElementById('menuBtn').onclick=()=>{const n=document.getElementById('nav');n.style.display=n.style.display==='flex'?'none':'flex';};
-document.getElementById('newsletter').addEventListener('submit',e=>{e.preventDefault();alert('Obrigado! Este formulário é demonstrativo e ainda não guarda subscrições.');e.target.reset();});
+eudocument.getElementById('newsletter').addEventListener('submit',e=>{e.preventDefault();alert('Obrigado! Este formulário é demonstrativo e ainda não guarda subscrições.');e.target.reset();});
 document.getElementById('today').textContent=new Date().toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('year').textContent=new Date().getFullYear();render();
 </script>
+
+<!-- STICKY FOOTER BANNER - MEDFOODSAFETY -->
+<div id="sticky-ad-footer">
+  <button id="close-sticky-ad" aria-label="Fechar anúncio">×</button>
+
+  <div class="sticky-ad-content">
+    <script id="adn-4801936" type="text/javascript">
+      (function (node) {
+        var adn = document.createElement("script");
+        adn.type = "text/javascript";
+        adn.async = true;
+        adn.src = "//a.medfoodsafety.com/warp?id=4801936&r=" +
+                  Math.floor(Math.random() * 99999);
+        node.appendChild(adn);
+      })(document.getElementById("sticky-ad-footer"));
+    </script>
+  </div>
+</div>
+
+<style>
+#sticky-ad-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 250px;
+  background: #ffffff;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 0;
+  box-shadow: 0 -3px 15px rgba(0,0,0,0.20);
+}
+
+#sticky-ad-footer .sticky-ad-content {
+  width: 300px;
+  height: 250px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#close-sticky-ad {
+  position: absolute;
+  right: 8px;
+  top: -32px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #111111;
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 25px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 320px) {
+  #sticky-ad-footer .sticky-ad-content {
+    transform: scale(.95);
+    transform-origin: center;
+  }
+}
+</style>
+
+<script>
+document.getElementById("close-sticky-ad").addEventListener("click", function () {
+  document.getElementById("sticky-ad-footer").style.display = "none";
+});
+</script>
+
 </body>
 </html>
